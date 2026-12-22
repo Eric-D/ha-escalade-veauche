@@ -1,6 +1,7 @@
 {
   "domain": "escalade_veauche",
   "name": "Escalade Veauche — Les Cimes Veauchoises",
+  "categories": ["local_services"],
   "codeowners": ["@Eric-D"],
   "config_flow": true,
   "dependencies": ["http", "frontend"],
