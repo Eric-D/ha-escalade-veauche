@@ -535,11 +535,24 @@ La dernière ligne est celle qu'on oublie le plus souvent : le bundle commité
 doit correspondre au build, et la CI échoue sinon. `--exit-code --stat` plutôt
 que `--quiet`, qui sort en 1 sans rien afficher.
 
-Les deux commandes du milieu sont nécessaires : les dépendances runtime
-(`beautifulsoup4`, `requests`) ne sont pas recopiées dans
-`requirements_test.txt`, elles viennent du manifeste, qui en est l'unique
-source de vérité. Home Assistant n'est pas installé — `tests/conftest.py` le
-simule. Le job `import-check` de la CI l'installe, lui, pour de vrai.
+Les deux commandes du milieu sont nécessaires : `beautifulsoup4` n'est pas
+recopié dans `requirements_test.txt`, il vient du manifeste, qui en est
+l'unique source de vérité. Home Assistant n'est pas installé —
+`tests/conftest.py` le simule. Le job `import-check` de la CI l'installe, lui,
+pour de vrai.
+
+### `requests` ne doit pas figurer dans le manifeste
+
+**Une dépendance du cœur de Home Assistant n'a rien à faire dans le manifeste
+d'une intégration personnalisée**, et hassfest le refuse depuis début octobre
+2026. `requests` vit donc dans `requirements_test.txt`, et nulle part ailleurs :
+à l'exécution, Home Assistant l'installe de toute façon, et ce fichier n'est
+qu'un relais pour une suite qui tourne sans lui — `scraper.py` l'importe.
+
+**`beautifulsoup4` reste dans le manifeste** : elle n'est pas une dépendance du
+cœur, et c'est la seule que l'intégration doive faire installer.
+`tests/test_manifest.py::TestCoreDependenciesStayOutOfTheManifest` verrouille
+les deux points.
 
 ## Version minimale de Home Assistant
 
