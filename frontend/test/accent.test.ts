@@ -7,6 +7,7 @@ accent qui s'applique — d'où ces tests.
 */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { inspect } from 'node:util';
 
 import {
   DEFAULT_ACCENTS,
@@ -59,7 +60,7 @@ describe('normalizeColor — chaînes CSS', () => {
     // undefined, et non une couleur par défaut : c'est accentFor qui décide du
     // repli, et lui seul connaît le statut.
     for (const value of [undefined, null, '', 42, {}]) {
-      assert.equal(normalizeColor(value), undefined, String(value));
+      assert.equal(normalizeColor(value), undefined, inspect(value));
     }
   });
 });
@@ -115,13 +116,13 @@ describe('normalizeIntensity', () => {
 
   test('rejette ce qui sortirait de l’échelle', () => {
     for (const value of [-0.1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, 'beaucoup', {}]) {
-      assert.equal(normalizeIntensity(value), undefined, String(value));
+      assert.equal(normalizeIntensity(value), undefined, inspect(value));
     }
   });
 
   test('l’absence reste l’absence', () => {
     for (const value of [undefined, null, '']) {
-      assert.equal(normalizeIntensity(value), undefined, String(value));
+      assert.equal(normalizeIntensity(value), undefined, inspect(value));
     }
   });
 

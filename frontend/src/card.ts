@@ -254,7 +254,7 @@ export class EscaladeCard extends LitElement {
 
   private _normalizeMode(raw: unknown): CardMode {
     if (raw === undefined) return 'list';
-    const aliased = MODE_ALIASES[String(raw)] ?? raw;
+    const aliased = (typeof raw === 'string' ? MODE_ALIASES[raw] : undefined) ?? raw;
     if (ALL_MODES.includes(aliased as CardMode)) return aliased as CardMode;
     ecLog(
       'warn',
