@@ -32,6 +32,8 @@ updates:
 
   - package-ecosystem: pip
     directory: /
+    # Ne pas relever un plancher (`>=`) qui accepte déjà la nouvelle version.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
       day: monday
